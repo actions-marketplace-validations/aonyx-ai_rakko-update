@@ -10,11 +10,11 @@
 [tools]
 # Mise builds a tool of the cargo backend from source, unless cargo-binstall is
 # available. With cargo-binstall, it downloads a prebuilt binary instead.
-cargo-binstall = "1.28.0"
+cargo-binstall = "1.29.0"
 
 # Prettier runs on node, and mise puts no node on the path for a tool of its
 # npm backend, so the pin below is what lets the format actions start prettier.
-node = "26.13.1"
+node = "26.15.0"
 
 # The first toolchain is the default for builds, Clippy, and the tests. The
 # second is a nightly toolchain, which rustfmt needs for the unstable options
@@ -32,12 +32,12 @@ node = "26.13.1"
 # proxy of rustup. The `rust-src` component carries the source of the standard
 # library, which rust-analyzer reads.
 rust = [
-  { version = "1.100.0", components = [
+  { version = "1.100.1", components = [
     "clippy",
     "rust-src",
     "rustfmt",
   ] },
-  { version = "nightly-2026-11-22", components = [
+  { version = "nightly-2026-12-07", components = [
     "rustfmt",
   ] },
 ]
@@ -53,7 +53,7 @@ jq = "1.8.2"
 # Python. The backend that installs from that index uses uvx when mise
 # provisions uv, and pipx when it does not. Not every machine has pipx, so
 # without this pin the provisioning can stop at those two.
-uv = "0.13.10"
+uv = "0.13.14"
 
 [settings]
 # The lockfile records the version, the download, and the checksum that each
